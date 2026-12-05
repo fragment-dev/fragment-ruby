@@ -10,32 +10,45 @@ require 'uri'
 require 'net/http'
 require 'fragment_client/version'
 require 'fragment_client/typed_entries'
-module GraphQL
-  module StaticValidation
-    # Accepts an inline object literal for the JSON-shaped scalars, which
-    # graphql-ruby otherwise rejects -- and which every `parameters: {...}` is.
-    class LiteralValidator
-      alias recursive_validate_old recursively_validate
-      def recursively_validate(ast_value, type)
-        res = catch(:invalid) do
-          recursive_validate_old(ast_value, type)
-        end
-        if !res.valid? && type.kind.scalar? && ast_value.is_a?(GraphQL::Language::Nodes::InputObject)
-          maybe_raise_if_invalid(ast_value) do
-            %w[JSON JSONObject Any].include?(type.graphql_name) ? @valid_response : @invalid_response
-          end
-        else
-          res
-        end
-      end
-    end
-  end
-end
-
 # A support module for the client
 module FragmentGraphQl
   VERSION = FragmentSDK::VERSION
   extend T::Sig
+
+  JSON_SCALAR_NAMES = T.let(%w[JSON JSONObject Any].freeze, T::Array[String])
+
+  # Accepts an inline object literal for the JSON-shaped scalars, which
+  # graphql-ruby otherwise rejects -- and which every `parameters: {...}` is.
+  # graphql-ruby < 2.6.15 validates literals in `LiteralValidator`.
+  module LegacyJsonLiteralValidation
+    def recursively_validate(ast_value, type)
+      res = Kernel.catch(:invalid) { super }
+      if !res.valid? && type.kind.scalar? && ast_value.is_a?(GraphQL::Language::Nodes::InputObject)
+        T.unsafe(self).send(:maybe_raise_if_invalid, ast_value) do
+          JSON_SCALAR_NAMES.include?(type.graphql_name) ? @valid_response : @invalid_response
+        end
+      else
+        res
+      end
+    end
+  end
+
+  # graphql-ruby >= 2.6.15 validates literals in `Execution::InputValues`.
+  module JsonLiteralValidation
+    def scalar_value_from_ast(value_node, type)
+      if value_node.is_a?(GraphQL::Language::Nodes::InputObject) && JSON_SCALAR_NAMES.include?(type.graphql_name)
+        value_node
+      else
+        super
+      end
+    end
+  end
+
+  if GraphQL::StaticValidation.const_defined?(:LiteralValidator)
+    GraphQL::StaticValidation::LiteralValidator.prepend(LegacyJsonLiteralValidation)
+  else
+    GraphQL::Execution::InputValues.prepend(JsonLiteralValidation)
+  end
 
   CustomHTTP = Class.new(GraphQL::Client::HTTP) do
     extend T::Sig
