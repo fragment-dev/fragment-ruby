@@ -311,7 +311,7 @@ module ActiveSupport::Inflector
   #   ordinal(-11)   # => "th"
   #   ordinal(-1021) # => "st"
   #
-  # source://activesupport//lib/active_support/inflector/methods.rb#334
+  # source://activesupport//lib/active_support/inflector/methods.rb#335
   def ordinal(number); end
 
   # Turns a number into an ordinal string used to denote the position in an
@@ -324,7 +324,7 @@ module ActiveSupport::Inflector
   #   ordinalize(-11)   # => "-11th"
   #   ordinalize(-1021) # => "-1021st"
   #
-  # source://activesupport//lib/active_support/inflector/methods.rb#347
+  # source://activesupport//lib/active_support/inflector/methods.rb#348
   def ordinalize(number); end
 
   # Replaces special characters in a string so that it may be used as part of
@@ -337,6 +337,11 @@ module ActiveSupport::Inflector
   #
   #   parameterize("Donald E. Knuth", separator: '_') # => "donald_e_knuth"
   #   parameterize("^très|Jolie__ ", separator: '_')  # => "tres_jolie"
+  #
+  # To remove the unwanted characters instead of replacing them, pass an
+  # empty separator. +nil+ is treated the same way.
+  #
+  #   parameterize("Donald E. Knuth", separator: '') # => "donaldeknuth"
   #
   # To preserve the case of the characters in a string, use the +preserve_case+ argument.
   #
@@ -354,7 +359,7 @@ module ActiveSupport::Inflector
   # By default, this parameter is set to <tt>nil</tt> and it will use
   # the configured <tt>I18n.locale</tt>.
   #
-  # source://activesupport//lib/active_support/inflector/transliterate.rb#123
+  # source://activesupport//lib/active_support/inflector/transliterate.rb#131
   def parameterize(string, separator: T.unsafe(nil), preserve_case: T.unsafe(nil), locale: T.unsafe(nil)); end
 
   # Returns the plural form of the word in the string.
@@ -537,17 +542,8 @@ module ActiveSupport::Inflector
   #   apply_inflections('post', inflections.plurals, :en)    # => "posts"
   #   apply_inflections('posts', inflections.singulars, :en) # => "post"
   #
-  # source://activesupport//lib/active_support/inflector/methods.rb#376
+  # source://activesupport//lib/active_support/inflector/methods.rb#360
   def apply_inflections(word, rules, locale = T.unsafe(nil)); end
-
-  # Mounts a regular expression, returned as a string to ease interpolation,
-  # that will match part by part the given constant.
-  #
-  #   const_regexp("Foo::Bar::Baz") # => "Foo(::Bar(::Baz)?)?"
-  #   const_regexp("::")            # => "::"
-  #
-  # source://activesupport//lib/active_support/inflector/methods.rb#357
-  def const_regexp(camel_cased_word); end
 end
 
 # source://activesupport//lib/active_support/inflector/transliterate.rb#8
@@ -893,12 +889,12 @@ module ActiveSupport::JSON
     #     Rails.logger.warn("Attempted to decode invalid JSON: #{some_string}")
     #   end
     #
-    # source://activesupport//lib/active_support/json/decoding.rb#45
+    # source://activesupport//lib/active_support/json/decoding.rb#49
     def parse_error; end
 
     private
 
-    # source://activesupport//lib/active_support/json/decoding.rb#50
+    # source://activesupport//lib/active_support/json/decoding.rb#54
     def convert_dates_from(data); end
   end
 end
@@ -914,22 +910,22 @@ ActiveSupport::JSON::DATE_REGEX = T.let(T.unsafe(nil), Regexp)
 # source://activesupport//lib/active_support/json/encoding.rb#59
 module ActiveSupport::JSON::Encoding
   class << self
-    # source://activesupport//lib/active_support/json/encoding.rb#241
+    # source://activesupport//lib/active_support/json/encoding.rb#251
     def encode_without_escape(value); end
 
-    # source://activesupport//lib/active_support/json/encoding.rb#237
+    # source://activesupport//lib/active_support/json/encoding.rb#247
     def encode_without_options(value); end
 
     # If true, encode >, <, & as escaped unicode sequences (e.g. > as \u003e)
     # as a safety measure.
     #
-    # source://activesupport//lib/active_support/json/encoding.rb#214
+    # source://activesupport//lib/active_support/json/encoding.rb#224
     def escape_html_entities_in_json; end
 
     # If true, encode >, <, & as escaped unicode sequences (e.g. > as \u003e)
     # as a safety measure.
     #
-    # source://activesupport//lib/active_support/json/encoding.rb#214
+    # source://activesupport//lib/active_support/json/encoding.rb#224
     def escape_html_entities_in_json=(_arg0); end
 
     # If true, encode LINE SEPARATOR (U+2028) and PARAGRAPH SEPARATOR (U+2029)
@@ -938,7 +934,7 @@ module ActiveSupport::JSON::Encoding
     # but that changed in ECMAScript 2019. As such it's no longer a concern in
     # modern browsers: https://caniuse.com/mdn-javascript_builtins_json_json_superset.
     #
-    # source://activesupport//lib/active_support/json/encoding.rb#221
+    # source://activesupport//lib/active_support/json/encoding.rb#231
     def escape_js_separators_in_json; end
 
     # If true, encode LINE SEPARATOR (U+2028) and PARAGRAPH SEPARATOR (U+2029)
@@ -947,40 +943,40 @@ module ActiveSupport::JSON::Encoding
     # but that changed in ECMAScript 2019. As such it's no longer a concern in
     # modern browsers: https://caniuse.com/mdn-javascript_builtins_json_json_superset.
     #
-    # source://activesupport//lib/active_support/json/encoding.rb#221
+    # source://activesupport//lib/active_support/json/encoding.rb#231
     def escape_js_separators_in_json=(_arg0); end
 
     # Sets the encoder used by \Rails to encode Ruby objects into JSON strings
     # in +Object#to_json+ and +ActiveSupport::JSON.encode+.
     #
-    # source://activesupport//lib/active_support/json/encoding.rb#229
+    # source://activesupport//lib/active_support/json/encoding.rb#239
     def json_encoder; end
 
-    # source://activesupport//lib/active_support/json/encoding.rb#231
+    # source://activesupport//lib/active_support/json/encoding.rb#241
     def json_encoder=(encoder); end
 
     # Sets the precision of encoded time values.
     # Defaults to 3 (equivalent to millisecond precision)
     #
-    # source://activesupport//lib/active_support/json/encoding.rb#225
+    # source://activesupport//lib/active_support/json/encoding.rb#235
     def time_precision; end
 
     # Sets the precision of encoded time values.
     # Defaults to 3 (equivalent to millisecond precision)
     #
-    # source://activesupport//lib/active_support/json/encoding.rb#225
+    # source://activesupport//lib/active_support/json/encoding.rb#235
     def time_precision=(_arg0); end
 
     # If true, use ISO 8601 format for dates and times. Otherwise, fall back
     # to the Active Support legacy format.
     #
-    # source://activesupport//lib/active_support/json/encoding.rb#210
+    # source://activesupport//lib/active_support/json/encoding.rb#220
     def use_standard_json_time_format; end
 
     # If true, use ISO 8601 format for dates and times. Otherwise, fall back
     # to the Active Support legacy format.
     #
-    # source://activesupport//lib/active_support/json/encoding.rb#210
+    # source://activesupport//lib/active_support/json/encoding.rb#220
     def use_standard_json_time_format=(_arg0); end
   end
 end
@@ -998,12 +994,12 @@ ActiveSupport::JSON::Encoding::HTML_ENTITIES_REGEX = T.let(T.unsafe(nil), Regexp
 class ActiveSupport::JSON::Encoding::JSONGemCoderEncoder
   # @return [JSONGemCoderEncoder] a new instance of JSONGemCoderEncoder
   #
-  # source://activesupport//lib/active_support/json/encoding.rb#173
+  # source://activesupport//lib/active_support/json/encoding.rb#183
   def initialize(options = T.unsafe(nil)); end
 
   # Encode the given object into a JSON string
   #
-  # source://activesupport//lib/active_support/json/encoding.rb#185
+  # source://activesupport//lib/active_support/json/encoding.rb#195
   def encode(value); end
 end
 
@@ -1570,8 +1566,8 @@ ActiveSupport::Multibyte::Unicode::UNICODE_VERSION = T.let(T.unsafe(nil), String
 #
 #   subscriber = ActiveSupport::Notifications.subscribe(/render/) { }
 #   ActiveSupport::Notifications.unsubscribe('render_template.action_view')
-#   subscriber.matches?('render_template.action_view') # => false
-#   subscriber.matches?('render_partial.action_view') # => true
+#   subscriber.subscribed_to?('render_template.action_view') # => false
+#   subscriber.subscribed_to?('render_partial.action_view') # => true
 #
 # == Default Queue
 #
@@ -2703,7 +2699,7 @@ class DateTime < ::Date
   # Layers additional behavior on DateTime#<=> so that Time and
   # ActiveSupport::TimeWithZone instances can be compared with a DateTime.
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#208
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#209
   def <=>(other); end
 
   # Uses Date to provide precise Time calculations for years, months, and days.
@@ -2721,7 +2717,7 @@ class DateTime < ::Date
   # Returns a new DateTime representing the time a number of seconds ago.
   # Do not use this method in combination with x.months, use months_ago instead!
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#109
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#110
   def ago(seconds); end
 
   # source://activesupport//lib/active_support/core_ext/object/json.rb#221
@@ -2729,67 +2725,67 @@ class DateTime < ::Date
 
   # Returns a new DateTime representing the start of the day (0:00).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#122
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#123
   def at_beginning_of_day; end
 
   # Returns a new DateTime representing the start of the hour (hh:00:00).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#146
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#147
   def at_beginning_of_hour; end
 
   # Returns a new DateTime representing the start of the minute (hh:mm:00).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#158
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#159
   def at_beginning_of_minute; end
 
   # Returns a new DateTime representing the end of the day (23:59:59).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#140
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#141
   def at_end_of_day; end
 
   # Returns a new DateTime representing the end of the hour (hh:59:59).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#152
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#153
   def at_end_of_hour; end
 
   # Returns a new DateTime representing the end of the minute (hh:mm:59).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#164
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#165
   def at_end_of_minute; end
 
   # Returns a new DateTime representing the middle of the day (12:00)
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#130
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#131
   def at_midday; end
 
   # Returns a new DateTime representing the middle of the day (12:00)
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#130
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#131
   def at_middle_of_day; end
 
   # Returns a new DateTime representing the start of the day (0:00).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#122
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#123
   def at_midnight; end
 
   # Returns a new DateTime representing the middle of the day (12:00)
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#130
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#131
   def at_noon; end
 
   # Returns a new DateTime representing the start of the day (0:00).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#122
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#123
   def beginning_of_day; end
 
   # Returns a new DateTime representing the start of the hour (hh:00:00).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#146
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#147
   def beginning_of_hour; end
 
   # Returns a new DateTime representing the start of the minute (hh:mm:00).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#158
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#159
   def beginning_of_minute; end
 
   # Returns a new DateTime where one or more of the elements have been changed
@@ -2811,17 +2807,17 @@ class DateTime < ::Date
 
   # Returns a new DateTime representing the end of the day (23:59:59).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#140
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#141
   def end_of_day; end
 
   # Returns a new DateTime representing the end of the hour (hh:59:59).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#152
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#153
   def end_of_hour; end
 
   # Returns a new DateTime representing the end of the minute (hh:mm:59).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#164
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#165
   def end_of_minute; end
 
   # Returns a formatted string of the offset from UTC, or an alternative
@@ -2839,12 +2835,12 @@ class DateTime < ::Date
   #   DateTime.civil(2005, 2, 21, 10, 11, 12, Rational(-6, 24))     # => Mon, 21 Feb 2005 10:11:12 -0600
   #   DateTime.civil(2005, 2, 21, 10, 11, 12, Rational(-6, 24)).utc # => Mon, 21 Feb 2005 16:11:12 UTC
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#184
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#185
   def getgm; end
 
   # Returns a <tt>Time</tt> instance of the simultaneous time in the system timezone.
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#170
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#171
   def getlocal(utc_offset = T.unsafe(nil)); end
 
   # Returns a <tt>Time</tt> instance of the simultaneous time in the UTC timezone.
@@ -2852,7 +2848,7 @@ class DateTime < ::Date
   #   DateTime.civil(2005, 2, 21, 10, 11, 12, Rational(-6, 24))     # => Mon, 21 Feb 2005 10:11:12 -0600
   #   DateTime.civil(2005, 2, 21, 10, 11, 12, Rational(-6, 24)).utc # => Mon, 21 Feb 2005 16:11:12 UTC
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#184
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#185
   def getutc; end
 
   # Returns a <tt>Time</tt> instance of the simultaneous time in the UTC timezone.
@@ -2860,14 +2856,14 @@ class DateTime < ::Date
   #   DateTime.civil(2005, 2, 21, 10, 11, 12, Rational(-6, 24))     # => Mon, 21 Feb 2005 10:11:12 -0600
   #   DateTime.civil(2005, 2, 21, 10, 11, 12, Rational(-6, 24)).utc # => Mon, 21 Feb 2005 16:11:12 UTC
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#184
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#185
   def gmtime; end
 
   # Returns a new DateTime representing the time a number of seconds since the
   # instance time. Do not use this method in combination with x.months, use
   # months_since instead!
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#116
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#117
   def in(seconds); end
 
   # Overrides the default inspect method with a human readable one, e.g., "Mon, 21 Feb 2005 14:30:00 +0000".
@@ -2877,27 +2873,27 @@ class DateTime < ::Date
 
   # Returns a <tt>Time</tt> instance of the simultaneous time in the system timezone.
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#170
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#171
   def localtime(utc_offset = T.unsafe(nil)); end
 
   # Returns a new DateTime representing the middle of the day (12:00)
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#130
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#131
   def midday; end
 
   # Returns a new DateTime representing the middle of the day (12:00)
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#130
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#131
   def middle_of_day; end
 
   # Returns a new DateTime representing the start of the day (0:00).
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#122
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#123
   def midnight; end
 
   # Returns a new DateTime representing the middle of the day (12:00)
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#130
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#131
   def noon; end
 
   # Returns the fraction of a second as nanoseconds
@@ -2932,7 +2928,7 @@ class DateTime < ::Date
   # instance time. Do not use this method in combination with x.months, use
   # months_since instead!
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#116
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#117
   def since(seconds); end
 
   # Returns the fraction of a second as a +Rational+
@@ -3024,19 +3020,19 @@ class DateTime < ::Date
   #   DateTime.civil(2005, 2, 21, 10, 11, 12, Rational(-6, 24))     # => Mon, 21 Feb 2005 10:11:12 -0600
   #   DateTime.civil(2005, 2, 21, 10, 11, 12, Rational(-6, 24)).utc # => Mon, 21 Feb 2005 16:11:12 UTC
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#184
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#185
   def utc; end
 
   # Returns +true+ if <tt>offset == 0</tt>.
   #
   # @return [Boolean]
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#197
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#198
   def utc?; end
 
   # Returns the offset value in seconds.
   #
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#202
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#203
   def utc_offset; end
 
   private
@@ -3960,7 +3956,7 @@ class Object < ::BasicObject
   #     end
   #   end
   #
-  #   C.new(0, 1).instance_variable_names # => ["@y", "@x"]
+  #   C.new(0, 1).instance_variable_names # => ["@x", "@y"]
   #
   # source://activesupport//lib/active_support/core_ext/object/instance_variables.rb#29
   def instance_variable_names; end
