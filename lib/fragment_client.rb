@@ -10,26 +10,48 @@ require 'uri'
 require 'net/http'
 require 'fragment_client/version'
 require 'fragment_client/typed_entries'
-module GraphQL
-  module StaticValidation
-    # Accepts an inline object literal for the JSON-shaped scalars, which
-    # graphql-ruby otherwise rejects -- and which every `parameters: {...}` is.
-    class LiteralValidator
-      alias recursive_validate_old recursively_validate
-      def recursively_validate(ast_value, type)
-        res = catch(:invalid) do
-          recursive_validate_old(ast_value, type)
-        end
-        if !res.valid? && type.kind.scalar? && ast_value.is_a?(GraphQL::Language::Nodes::InputObject)
-          maybe_raise_if_invalid(ast_value) do
-            %w[JSON JSONObject Any].include?(type.graphql_name) ? @valid_response : @invalid_response
+# graphql-ruby rejects an inline object literal for the JSON-shaped scalars --
+# which every `parameters: {...}` is -- so both patches below accept one.
+module FragmentJsonLiterals
+  SCALAR_NAMES = %w[JSON JSONObject Any].freeze
+
+  def self.json_literal?(ast_value, type)
+    ast_value.is_a?(GraphQL::Language::Nodes::InputObject) && SCALAR_NAMES.include?(type.graphql_name)
+  end
+
+  # graphql-ruby >= 2.6.15 rejects a variable nested in a scalar literal.
+  module InputValues
+    private
+
+    def scalar_value_from_ast(value_node, type)
+      FragmentJsonLiterals.json_literal?(value_node, type) ? nil : super
+    end
+  end
+end
+
+if GraphQL::StaticValidation.const_defined?(:LiteralValidator)
+  module GraphQL
+    module StaticValidation
+      # Removed in graphql-ruby 2.6.15.
+      class LiteralValidator
+        alias recursive_validate_old recursively_validate
+        def recursively_validate(ast_value, type)
+          res = catch(:invalid) do
+            recursive_validate_old(ast_value, type)
           end
-        else
-          res
+          if !res.valid? && type.kind.scalar? && ast_value.is_a?(GraphQL::Language::Nodes::InputObject)
+            maybe_raise_if_invalid(ast_value) do
+              FragmentJsonLiterals.json_literal?(ast_value, type) ? @valid_response : @invalid_response
+            end
+          else
+            res
+          end
         end
       end
     end
   end
+else
+  GraphQL::Execution::InputValues.prepend(FragmentJsonLiterals::InputValues)
 end
 
 # A support module for the client

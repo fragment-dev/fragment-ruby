@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 Releases prior to `2.0.0` were published before this changelog was added and
 are not documented here.
 
+## [Unreleased]
+
+### Fixed
+
+- Loading the gem with `graphql` 2.6.15 or later no longer raises `NameError`.
+  An inline `parameters: {...}` object is accepted on those versions too.
+
 ## [2.4.1]
 
 ### Added
