@@ -34,6 +34,12 @@ class FragmentClient
   sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::CreatePaymentMethodSetup) }
   def create_payment_method_setup(variables); end
 
+  sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::CreatePaymentRoute) }
+  def create_payment_route(variables); end
+
+  sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::CreateWebhookSubscription) }
+  def create_webhook_subscription(variables); end
+
   sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::DeleteCustomTxs) }
   def delete_custom_txs(variables); end
 
@@ -45,6 +51,9 @@ class FragmentClient
 
   sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::DeleteSchema) }
   def delete_schema(variables); end
+
+  sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::DeleteWebhookSubscription) }
+  def delete_webhook_subscription(variables); end
 
   sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::GetAccountDataMigrations) }
   def get_account_data_migrations(variables); end
@@ -79,6 +88,9 @@ class FragmentClient
   sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::GetPaymentMethodSetup) }
   def get_payment_method_setup(variables); end
 
+  sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::GetPaymentRoute) }
+  def get_payment_route(variables); end
+
   sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::GetSchema) }
   def get_schema(variables); end
 
@@ -106,11 +118,20 @@ class FragmentClient
   sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::ListPaymentMethods) }
   def list_payment_methods(variables); end
 
+  sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::ListPaymentMethodsByOwner) }
+  def list_payment_methods_by_owner(variables); end
+
   sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::ListPayments) }
   def list_payments(variables); end
 
+  sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::ListWebhookSubscriptions) }
+  def list_webhook_subscriptions(variables); end
+
   sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::MigrateLedgerEntry) }
   def migrate_ledger_entry(variables); end
+
+  sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::ReconcilePayment) }
+  def reconcile_payment(variables); end
 
   sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::ReconcileTx) }
   def reconcile_tx(variables); end
@@ -126,6 +147,9 @@ class FragmentClient
 
   sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::ReverseLedgerEntry) }
   def reverse_ledger_entry(variables); end
+
+  sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::SimulatePayment) }
+  def simulate_payment(variables); end
 
   sig { params(variables: T::Hash[Symbol, T.untyped]).returns(::FragmentClient::Responses::StoreSchema) }
   def store_schema(variables); end
@@ -686,6 +710,10 @@ module FragmentClient::Responses
             def code; end
           end
 
+          # `rail`: PaymentRail!
+          sig { returns(T.untyped) }
+          def rail; end
+
           # `refundedAmount`: Int96!
           sig { returns(::String) }
           def refunded_amount; end
@@ -833,6 +861,148 @@ module FragmentClient::Responses
         # `isIkReplay`: Boolean!
         sig { returns(T.nilable(T::Boolean)) }
         def is_ik_replay; end
+
+        # `code`: String!
+        sig { returns(T.nilable(::String)) }
+        def code; end
+
+        # `message`: String!
+        sig { returns(T.nilable(::String)) }
+        def message; end
+
+        # `retryable`: Boolean!
+        sig { returns(T.nilable(T::Boolean)) }
+        def retryable; end
+      end
+    end
+  end
+
+  class CreatePaymentRoute
+    sig { returns(T.nilable(FragmentClient::Responses::CreatePaymentRoute::Data)) }
+    def data; end
+
+    sig { returns(T.untyped) }
+    def errors; end
+
+    sig { returns(T::Hash[String, T.untyped]) }
+    def original_hash; end
+
+    class Data
+      # `createPaymentRoute`: CreatePaymentRouteResponse!
+      sig { returns(CreatePaymentRoute) }
+      def create_payment_route; end
+
+      class CreatePaymentRoute
+        sig { returns(::String) }
+        def __typename; end
+
+        # `isIkReplay`: Boolean!
+        sig { returns(T.nilable(T::Boolean)) }
+        def is_ik_replay; end
+
+        # `paymentRoute`: PaymentRoute!
+        sig { returns(T.nilable(PaymentRoute)) }
+        def payment_route; end
+
+        class PaymentRoute
+          # `id`: ID!
+          sig { returns(::String) }
+          def id; end
+
+          # `ik`: SafeString!
+          sig { returns(::String) }
+          def ik; end
+
+          # `status`: PaymentRouteStatus!
+          sig { returns(T.untyped) }
+          def status; end
+
+          # `type`: SafeString!
+          sig { returns(::String) }
+          def type; end
+
+          # `typeVersion`: Int!
+          sig { returns(::Integer) }
+          def type_version; end
+
+          # `parameters`: JSON!
+          sig { returns(T.untyped) }
+          def parameters; end
+
+          # `created`: DateTime!
+          sig { returns(::String) }
+          def created; end
+
+          # `tags`: [PaymentRouteTag!]!
+          sig { returns(T::Array[Tags]) }
+          def tags; end
+
+          class Tags
+            # `key`: SafeString!
+            sig { returns(::String) }
+            def key; end
+
+            # `value`: SafeString!
+            sig { returns(::String) }
+            def value; end
+          end
+        end
+
+        # `code`: String!
+        sig { returns(T.nilable(::String)) }
+        def code; end
+
+        # `message`: String!
+        sig { returns(T.nilable(::String)) }
+        def message; end
+
+        # `retryable`: Boolean!
+        sig { returns(T.nilable(T::Boolean)) }
+        def retryable; end
+      end
+    end
+  end
+
+  class CreateWebhookSubscription
+    sig { returns(T.nilable(FragmentClient::Responses::CreateWebhookSubscription::Data)) }
+    def data; end
+
+    sig { returns(T.untyped) }
+    def errors; end
+
+    sig { returns(T::Hash[String, T.untyped]) }
+    def original_hash; end
+
+    class Data
+      # `createWebhookSubscription`: CreateWebhookSubscriptionResponse!
+      sig { returns(CreateWebhookSubscription) }
+      def create_webhook_subscription; end
+
+      class CreateWebhookSubscription
+        sig { returns(::String) }
+        def __typename; end
+
+        # `signingSecret`: String!
+        sig { returns(T.nilable(::String)) }
+        def signing_secret; end
+
+        # `subscription`: WebhookSubscription!
+        sig { returns(T.nilable(Subscription)) }
+        def subscription; end
+
+        class Subscription
+          # `id`: ID!
+          sig { returns(::String) }
+          def id; end
+
+          # `url`: String!
+          sig { returns(::String) }
+          def url; end
+
+          # `created`: DateTime!
+          sig { returns(::String) }
+          def created; end
+        end
 
         # `code`: String!
         sig { returns(T.nilable(::String)) }
@@ -1019,6 +1189,44 @@ module FragmentClient::Responses
       def delete_schema; end
 
       class DeleteSchema
+        sig { returns(::String) }
+        def __typename; end
+
+        # `success`: Boolean!
+        sig { returns(T.nilable(T::Boolean)) }
+        def success; end
+
+        # `code`: String!
+        sig { returns(T.nilable(::String)) }
+        def code; end
+
+        # `message`: String!
+        sig { returns(T.nilable(::String)) }
+        def message; end
+
+        # `retryable`: Boolean!
+        sig { returns(T.nilable(T::Boolean)) }
+        def retryable; end
+      end
+    end
+  end
+
+  class DeleteWebhookSubscription
+    sig { returns(T.nilable(FragmentClient::Responses::DeleteWebhookSubscription::Data)) }
+    def data; end
+
+    sig { returns(T.untyped) }
+    def errors; end
+
+    sig { returns(T::Hash[String, T.untyped]) }
+    def original_hash; end
+
+    class Data
+      # `deleteWebhookSubscription`: DeleteWebhookSubscriptionResponse!
+      sig { returns(DeleteWebhookSubscription) }
+      def delete_webhook_subscription; end
+
+      class DeleteWebhookSubscription
         sig { returns(::String) }
         def __typename; end
 
@@ -1899,6 +2107,10 @@ module FragmentClient::Responses
           def precision; end
         end
 
+        # `rail`: PaymentRail!
+        sig { returns(T.untyped) }
+        def rail; end
+
         # `status`: PaymentStatus!
         sig { returns(T.untyped) }
         def status; end
@@ -1958,6 +2170,46 @@ module FragmentClient::Responses
             def created; end
           end
         end
+
+        # `statementDescriptor`: String
+        sig { returns(T.nilable(::String)) }
+        def statement_descriptor; end
+
+        # `paymentRoute`: PaymentRoute
+        sig { returns(T.nilable(PaymentRoute)) }
+        def payment_route; end
+
+        class PaymentRoute
+          # `id`: ID!
+          sig { returns(::String) }
+          def id; end
+
+          # `ik`: SafeString!
+          sig { returns(::String) }
+          def ik; end
+
+          # `type`: SafeString!
+          sig { returns(::String) }
+          def type; end
+
+          # `typeVersion`: Int!
+          sig { returns(::Integer) }
+          def type_version; end
+
+          # `tags`: [PaymentRouteTag!]!
+          sig { returns(T::Array[Tags]) }
+          def tags; end
+
+          class Tags
+            # `key`: SafeString!
+            sig { returns(::String) }
+            def key; end
+
+            # `value`: SafeString!
+            sig { returns(::String) }
+            def value; end
+          end
+        end
       end
     end
   end
@@ -2004,6 +2256,10 @@ module FragmentClient::Responses
         # `expiryYear`: Int!
         sig { returns(T.nilable(::Integer)) }
         def expiry_year; end
+
+        # `bankName`: String
+        sig { returns(T.nilable(::String)) }
+        def bank_name; end
       end
     end
   end
@@ -2089,6 +2345,85 @@ module FragmentClient::Responses
           # `expiryYear`: Int!
           sig { returns(T.nilable(::Integer)) }
           def expiry_year; end
+        end
+      end
+    end
+  end
+
+  class GetPaymentRoute
+    sig { returns(T.nilable(FragmentClient::Responses::GetPaymentRoute::Data)) }
+    def data; end
+
+    sig { returns(T.untyped) }
+    def errors; end
+
+    sig { returns(T::Hash[String, T.untyped]) }
+    def original_hash; end
+
+    class Data
+      # `paymentRoute`: PaymentRoute
+      sig { returns(T.nilable(PaymentRoute)) }
+      def payment_route; end
+
+      class PaymentRoute
+        # `id`: ID!
+        sig { returns(::String) }
+        def id; end
+
+        # `ik`: SafeString!
+        sig { returns(::String) }
+        def ik; end
+
+        # `status`: PaymentRouteStatus!
+        sig { returns(T.untyped) }
+        def status; end
+
+        # `type`: SafeString!
+        sig { returns(::String) }
+        def type; end
+
+        # `typeVersion`: Int!
+        sig { returns(::Integer) }
+        def type_version; end
+
+        # `parameters`: JSON!
+        sig { returns(T.untyped) }
+        def parameters; end
+
+        # `created`: DateTime!
+        sig { returns(::String) }
+        def created; end
+
+        # `tags`: [PaymentRouteTag!]!
+        sig { returns(T::Array[Tags]) }
+        def tags; end
+
+        class Tags
+          # `key`: SafeString!
+          sig { returns(::String) }
+          def key; end
+
+          # `value`: SafeString!
+          sig { returns(::String) }
+          def value; end
+        end
+
+        # `achReceivingDetails`: PaymentRouteAchReceivingDetails
+        sig { returns(T.nilable(AchReceivingDetails)) }
+        def ach_receiving_details; end
+
+        class AchReceivingDetails
+          # `accountNumber`: String!
+          sig { returns(::String) }
+          def account_number; end
+
+          # `routingNumber`: String!
+          sig { returns(::String) }
+          def routing_number; end
+
+          # `bankName`: String
+          sig { returns(T.nilable(::String)) }
+          def bank_name; end
         end
       end
     end
@@ -2853,6 +3188,84 @@ module FragmentClient::Responses
     end
   end
 
+  class ListPaymentMethodsByOwner
+    sig { returns(T.nilable(FragmentClient::Responses::ListPaymentMethodsByOwner::Data)) }
+    def data; end
+
+    sig { returns(T.untyped) }
+    def errors; end
+
+    sig { returns(T::Hash[String, T.untyped]) }
+    def original_hash; end
+
+    class Data
+      # `paymentMethods`: PaymentMethodsConnection!
+      sig { returns(PaymentMethods) }
+      def payment_methods; end
+
+      class PaymentMethods
+        # `nodes`: [PaymentMethod!]!
+        sig { returns(T::Array[Nodes]) }
+        def nodes; end
+
+        class Nodes
+          sig { returns(::String) }
+          def __typename; end
+
+          # `id`: ID!
+          sig { returns(::String) }
+          def id; end
+
+          # `created`: DateTime!
+          sig { returns(::String) }
+          def created; end
+
+          # `brand`: String!
+          sig { returns(T.nilable(::String)) }
+          def brand; end
+
+          # `last4`: String!
+          sig { returns(T.nilable(::String)) }
+          def last4; end
+
+          # `expiryMonth`: Int!
+          sig { returns(T.nilable(::Integer)) }
+          def expiry_month; end
+
+          # `expiryYear`: Int!
+          sig { returns(T.nilable(::Integer)) }
+          def expiry_year; end
+
+          # `bankName`: String
+          sig { returns(T.nilable(::String)) }
+          def bank_name; end
+        end
+
+        # `pageInfo`: PageInfo!
+        sig { returns(PageInfo) }
+        def page_info; end
+
+        class PageInfo
+          # `hasNextPage`: Boolean!
+          sig { returns(T::Boolean) }
+          def has_next_page; end
+
+          # `endCursor`: String
+          sig { returns(T.nilable(::String)) }
+          def end_cursor; end
+
+          # `hasPreviousPage`: Boolean!
+          sig { returns(T::Boolean) }
+          def has_previous_page; end
+
+          # `startCursor`: String
+          sig { returns(T.nilable(::String)) }
+          def start_cursor; end
+        end
+      end
+    end
+  end
+
   class ListPayments
     sig { returns(T.nilable(FragmentClient::Responses::ListPayments::Data)) }
     def data; end
@@ -2900,6 +3313,10 @@ module FragmentClient::Responses
               sig { returns(T.untyped) }
               def code; end
             end
+
+            # `rail`: PaymentRail!
+            sig { returns(T.untyped) }
+            def rail; end
 
             # `status`: PaymentStatus!
             sig { returns(T.untyped) }
@@ -2952,6 +3369,46 @@ module FragmentClient::Responses
                 def created; end
               end
             end
+
+            # `statementDescriptor`: String
+            sig { returns(T.nilable(::String)) }
+            def statement_descriptor; end
+
+            # `paymentRoute`: PaymentRoute
+            sig { returns(T.nilable(PaymentRoute)) }
+            def payment_route; end
+
+            class PaymentRoute
+              # `id`: ID!
+              sig { returns(::String) }
+              def id; end
+
+              # `ik`: SafeString!
+              sig { returns(::String) }
+              def ik; end
+
+              # `type`: SafeString!
+              sig { returns(::String) }
+              def type; end
+
+              # `typeVersion`: Int!
+              sig { returns(::Integer) }
+              def type_version; end
+
+              # `tags`: [PaymentRouteTag!]!
+              sig { returns(T::Array[Tags]) }
+              def tags; end
+
+              class Tags
+                # `key`: SafeString!
+                sig { returns(::String) }
+                def key; end
+
+                # `value`: SafeString!
+                sig { returns(::String) }
+                def value; end
+              end
+            end
           end
 
           # `pageInfo`: PageInfo!
@@ -2975,6 +3432,57 @@ module FragmentClient::Responses
             sig { returns(T.nilable(::String)) }
             def start_cursor; end
           end
+        end
+      end
+    end
+  end
+
+  class ListWebhookSubscriptions
+    sig { returns(T.nilable(FragmentClient::Responses::ListWebhookSubscriptions::Data)) }
+    def data; end
+
+    sig { returns(T.untyped) }
+    def errors; end
+
+    sig { returns(T::Hash[String, T.untyped]) }
+    def original_hash; end
+
+    class Data
+      # `webhookSubscriptions`: WebhookSubscriptionsConnection!
+      sig { returns(WebhookSubscriptions) }
+      def webhook_subscriptions; end
+
+      class WebhookSubscriptions
+        # `nodes`: [WebhookSubscription!]!
+        sig { returns(T::Array[Nodes]) }
+        def nodes; end
+
+        class Nodes
+          # `id`: ID!
+          sig { returns(::String) }
+          def id; end
+
+          # `url`: String!
+          sig { returns(::String) }
+          def url; end
+
+          # `created`: DateTime!
+          sig { returns(::String) }
+          def created; end
+        end
+
+        # `pageInfo`: PageInfo!
+        sig { returns(PageInfo) }
+        def page_info; end
+
+        class PageInfo
+          # `hasNextPage`: Boolean!
+          sig { returns(T::Boolean) }
+          def has_next_page; end
+
+          # `endCursor`: String
+          sig { returns(T.nilable(::String)) }
+          def end_cursor; end
         end
       end
     end
@@ -3206,6 +3714,280 @@ module FragmentClient::Responses
         # `isIkReplay`: Boolean!
         sig { returns(T.nilable(T::Boolean)) }
         def is_ik_replay; end
+
+        # `code`: String!
+        sig { returns(T.nilable(::String)) }
+        def code; end
+
+        # `message`: String!
+        sig { returns(T.nilable(::String)) }
+        def message; end
+
+        # `retryable`: Boolean!
+        sig { returns(T.nilable(T::Boolean)) }
+        def retryable; end
+      end
+    end
+  end
+
+  class ReconcilePayment
+    sig { returns(T.nilable(FragmentClient::Responses::ReconcilePayment::Data)) }
+    def data; end
+
+    sig { returns(T.untyped) }
+    def errors; end
+
+    sig { returns(T::Hash[String, T.untyped]) }
+    def original_hash; end
+
+    class Data
+      # `reconcilePayment`: ReconcilePaymentResponse!
+      sig { returns(ReconcilePayment) }
+      def reconcile_payment; end
+
+      class ReconcilePayment
+        sig { returns(::String) }
+        def __typename; end
+
+        # `isIkReplay`: Boolean!
+        sig { returns(T.nilable(T::Boolean)) }
+        def is_ik_replay; end
+
+        # `payment`: Payment!
+        sig { returns(T.nilable(Payment)) }
+        def payment; end
+
+        class Payment
+          # `id`: ID!
+          sig { returns(::String) }
+          def id; end
+
+          # `ik`: SafeString!
+          sig { returns(::String) }
+          def ik; end
+
+          # `status`: PaymentStatus!
+          sig { returns(T.untyped) }
+          def status; end
+
+          # `type`: SafeString!
+          sig { returns(::String) }
+          def type; end
+
+          # `typeVersion`: Int!
+          sig { returns(::Integer) }
+          def type_version; end
+
+          # `amount`: Int96!
+          sig { returns(::String) }
+          def amount; end
+
+          # `currency`: PaymentCurrency!
+          sig { returns(Currency) }
+          def currency; end
+
+          class Currency
+            # `code`: PaymentCurrencyCode!
+            sig { returns(T.untyped) }
+            def code; end
+          end
+
+          # `rail`: PaymentRail!
+          sig { returns(T.untyped) }
+          def rail; end
+        end
+
+        # `newLedgerEntry`: LedgerEntry!
+        sig { returns(T.nilable(NewLedgerEntry)) }
+        def new_ledger_entry; end
+
+        class NewLedgerEntry
+          # `ik`: String!
+          sig { returns(::String) }
+          def ik; end
+
+          # `id`: ID!
+          sig { returns(::String) }
+          def id; end
+
+          # `created`: DateTime!
+          sig { returns(::String) }
+          def created; end
+
+          # `posted`: DateTime!
+          sig { returns(::String) }
+          def posted; end
+
+          # `type`: SafeString
+          sig { returns(T.nilable(::String)) }
+          def type; end
+
+          # `description`: String
+          sig { returns(T.nilable(::String)) }
+          def description; end
+
+          # `hidden`: Boolean!
+          sig { returns(T::Boolean) }
+          def hidden; end
+
+          # `lines`: LedgerLinesConnection!
+          sig { returns(Lines) }
+          def lines; end
+
+          class Lines
+            # `nodes`: [LedgerLine!]!
+            sig { returns(T::Array[Nodes]) }
+            def nodes; end
+
+            class Nodes
+              # `id`: ID!
+              sig { returns(::String) }
+              def id; end
+
+              # `amount`: Int96!
+              sig { returns(::String) }
+              def amount; end
+
+              # `account`: LedgerAccount!
+              sig { returns(Account) }
+              def account; end
+
+              class Account
+                # `path`: String!
+                sig { returns(::String) }
+                def path; end
+              end
+            end
+          end
+        end
+
+        # `reversedLedgerEntry`: LedgerEntry!
+        sig { returns(T.nilable(ReversedLedgerEntry)) }
+        def reversed_ledger_entry; end
+
+        class ReversedLedgerEntry
+          # `ik`: String!
+          sig { returns(::String) }
+          def ik; end
+
+          # `id`: ID!
+          sig { returns(::String) }
+          def id; end
+
+          # `created`: DateTime!
+          sig { returns(::String) }
+          def created; end
+
+          # `posted`: DateTime!
+          sig { returns(::String) }
+          def posted; end
+
+          # `type`: SafeString
+          sig { returns(T.nilable(::String)) }
+          def type; end
+
+          # `description`: String
+          sig { returns(T.nilable(::String)) }
+          def description; end
+
+          # `hidden`: Boolean!
+          sig { returns(T::Boolean) }
+          def hidden; end
+
+          # `lines`: LedgerLinesConnection!
+          sig { returns(Lines) }
+          def lines; end
+
+          class Lines
+            # `nodes`: [LedgerLine!]!
+            sig { returns(T::Array[Nodes]) }
+            def nodes; end
+
+            class Nodes
+              # `id`: ID!
+              sig { returns(::String) }
+              def id; end
+
+              # `amount`: Int96!
+              sig { returns(::String) }
+              def amount; end
+
+              # `account`: LedgerAccount!
+              sig { returns(Account) }
+              def account; end
+
+              class Account
+                # `path`: String!
+                sig { returns(::String) }
+                def path; end
+              end
+            end
+          end
+        end
+
+        # `reversingLedgerEntry`: LedgerEntry!
+        sig { returns(T.nilable(ReversingLedgerEntry)) }
+        def reversing_ledger_entry; end
+
+        class ReversingLedgerEntry
+          # `ik`: String!
+          sig { returns(::String) }
+          def ik; end
+
+          # `id`: ID!
+          sig { returns(::String) }
+          def id; end
+
+          # `created`: DateTime!
+          sig { returns(::String) }
+          def created; end
+
+          # `posted`: DateTime!
+          sig { returns(::String) }
+          def posted; end
+
+          # `type`: SafeString
+          sig { returns(T.nilable(::String)) }
+          def type; end
+
+          # `description`: String
+          sig { returns(T.nilable(::String)) }
+          def description; end
+
+          # `hidden`: Boolean!
+          sig { returns(T::Boolean) }
+          def hidden; end
+
+          # `lines`: LedgerLinesConnection!
+          sig { returns(Lines) }
+          def lines; end
+
+          class Lines
+            # `nodes`: [LedgerLine!]!
+            sig { returns(T::Array[Nodes]) }
+            def nodes; end
+
+            class Nodes
+              # `id`: ID!
+              sig { returns(::String) }
+              def id; end
+
+              # `amount`: Int96!
+              sig { returns(::String) }
+              def amount; end
+
+              # `account`: LedgerAccount!
+              sig { returns(Account) }
+              def account; end
+
+              class Account
+                # `path`: String!
+                sig { returns(::String) }
+                def path; end
+              end
+            end
+          end
+        end
 
         # `code`: String!
         sig { returns(T.nilable(::String)) }
@@ -3490,6 +4272,10 @@ module FragmentClient::Responses
             def code; end
           end
 
+          # `rail`: PaymentRail!
+          sig { returns(T.untyped) }
+          def rail; end
+
           # `refundedAmount`: Int96!
           sig { returns(::String) }
           def refunded_amount; end
@@ -3565,7 +4351,7 @@ module FragmentClient::Responses
         sig { returns(T.nilable(T::Boolean)) }
         def is_ik_replay; end
 
-        # `attempt`: SavedPaymentMethodPaymentAttempt!
+        # `attempt`: PaymentAttempt!
         sig { returns(T.nilable(Attempt)) }
         def attempt; end
 
@@ -3613,6 +4399,10 @@ module FragmentClient::Responses
             sig { returns(T.untyped) }
             def code; end
           end
+
+          # `rail`: PaymentRail!
+          sig { returns(T.untyped) }
+          def rail; end
 
           # `refundedAmount`: Int96!
           sig { returns(::String) }
@@ -3816,6 +4606,44 @@ module FragmentClient::Responses
         # `isIkReplay`: Boolean!
         sig { returns(T.nilable(T::Boolean)) }
         def is_ik_replay; end
+
+        # `code`: String!
+        sig { returns(T.nilable(::String)) }
+        def code; end
+
+        # `message`: String!
+        sig { returns(T.nilable(::String)) }
+        def message; end
+
+        # `retryable`: Boolean!
+        sig { returns(T.nilable(T::Boolean)) }
+        def retryable; end
+      end
+    end
+  end
+
+  class SimulatePayment
+    sig { returns(T.nilable(FragmentClient::Responses::SimulatePayment::Data)) }
+    def data; end
+
+    sig { returns(T.untyped) }
+    def errors; end
+
+    sig { returns(T::Hash[String, T.untyped]) }
+    def original_hash; end
+
+    class Data
+      # `simulatePayment`: SimulatePaymentResponse!
+      sig { returns(SimulatePayment) }
+      def simulate_payment; end
+
+      class SimulatePayment
+        sig { returns(::String) }
+        def __typename; end
+
+        # `status`: SimulatePaymentStatus!
+        sig { returns(T.untyped) }
+        def status; end
 
         # `code`: String!
         sig { returns(T.nilable(::String)) }
