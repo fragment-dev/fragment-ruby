@@ -10,26 +10,41 @@ require 'uri'
 require 'net/http'
 require 'fragment_client/version'
 require 'fragment_client/typed_entries'
-module GraphQL
-  module StaticValidation
-    # Accepts an inline object literal for the JSON-shaped scalars, which
-    # graphql-ruby otherwise rejects -- and which every `parameters: {...}` is.
-    class LiteralValidator
-      alias recursive_validate_old recursively_validate
-      def recursively_validate(ast_value, type)
-        res = catch(:invalid) do
-          recursive_validate_old(ast_value, type)
-        end
-        if !res.valid? && type.kind.scalar? && ast_value.is_a?(GraphQL::Language::Nodes::InputObject)
-          maybe_raise_if_invalid(ast_value) do
-            %w[JSON JSONObject Any].include?(type.graphql_name) ? @valid_response : @invalid_response
-          end
-        else
-          res
-        end
-      end
+
+# Accepts an inline object literal for the JSON-shaped scalars, which
+# graphql-ruby otherwise rejects -- and which every `parameters: {...}` is.
+module FragmentJsonLiterals
+  SCALARS = %w[JSON JSONObject Any].freeze
+
+  def self.accepts?(ast_value, type)
+    ast_value.is_a?(GraphQL::Language::Nodes::InputObject) &&
+      type.kind.scalar? && SCALARS.include?(type.graphql_name)
+  end
+
+  # For graphql < 2.6.15, which validates literals in `LiteralValidator`.
+  module LiteralValidatorPatch
+    def recursively_validate(ast_value, type)
+      return super unless type && FragmentJsonLiterals.accepts?(ast_value, type)
+
+      GraphQL::Query::InputValidationResult.new(valid: true, problems: [])
     end
   end
+
+  # For graphql >= 2.6.15, which validates literals in `InputValues`.
+  module InputValuesPatch
+    def value_from_ast(value_node, type, validate: false)
+      nullable_type = type.non_null? ? type.of_type : type
+      return super unless validate && FragmentJsonLiterals.accepts?(value_node, nullable_type)
+
+      nil
+    end
+  end
+end
+
+if GraphQL::StaticValidation.const_defined?(:LiteralValidator)
+  GraphQL::StaticValidation.const_get(:LiteralValidator).prepend(FragmentJsonLiterals::LiteralValidatorPatch)
+else
+  GraphQL::Execution.const_get(:InputValues).prepend(FragmentJsonLiterals::InputValuesPatch)
 end
 
 # A support module for the client
